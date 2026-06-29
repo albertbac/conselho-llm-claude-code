@@ -1,31 +1,31 @@
 #!/bin/bash
 
-# LLM Council - Start script
+# Conselho LLM - script de inicializacao
 
-echo "Starting LLM Council..."
+echo "Iniciando Conselho LLM - Claude Code..."
 echo ""
 
-# Start backend
-echo "Starting backend on http://localhost:8001..."
+# Inicia o backend.
+echo "Iniciando backend em http://localhost:8001..."
 uv run python -m backend.main &
 BACKEND_PID=$!
 
-# Wait a bit for backend to start
+# Aguarda o backend iniciar.
 sleep 2
 
-# Start frontend
-echo "Starting frontend on http://localhost:5173..."
+# Inicia o frontend.
+echo "Iniciando frontend em http://localhost:5173..."
 cd frontend
 npm run dev &
 FRONTEND_PID=$!
 
 echo ""
-echo "✓ LLM Council is running!"
+echo "✓ Conselho LLM - Claude Code esta rodando."
 echo "  Backend:  http://localhost:8001"
 echo "  Frontend: http://localhost:5173"
 echo ""
-echo "Press Ctrl+C to stop both servers"
+echo "Pressione Ctrl+C para parar os dois servidores."
 
-# Wait for Ctrl+C
+# Aguarda Ctrl+C.
 trap "kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit" SIGINT SIGTERM
 wait

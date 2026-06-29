@@ -1,23 +1,23 @@
 /**
- * API client for the LLM Council backend.
+ * Cliente da API do backend do Conselho LLM.
  */
 
 const API_BASE = 'http://localhost:8001';
 
 export const api = {
   /**
-   * List all conversations.
+   * Lista todas as conversas.
    */
   async listConversations() {
     const response = await fetch(`${API_BASE}/api/conversations`);
     if (!response.ok) {
-      throw new Error('Failed to list conversations');
+      throw new Error('Falha ao listar conversas');
     }
     return response.json();
   },
 
   /**
-   * Create a new conversation.
+   * Cria uma nova conversa.
    */
   async createConversation() {
     const response = await fetch(`${API_BASE}/api/conversations`, {
@@ -28,26 +28,26 @@ export const api = {
       body: JSON.stringify({}),
     });
     if (!response.ok) {
-      throw new Error('Failed to create conversation');
+      throw new Error('Falha ao criar conversa');
     }
     return response.json();
   },
 
   /**
-   * Get a specific conversation.
+   * Busca uma conversa especifica.
    */
   async getConversation(conversationId) {
     const response = await fetch(
       `${API_BASE}/api/conversations/${conversationId}`
     );
     if (!response.ok) {
-      throw new Error('Failed to get conversation');
+      throw new Error('Falha ao buscar conversa');
     }
     return response.json();
   },
 
   /**
-   * Send a message in a conversation.
+   * Envia uma mensagem em uma conversa.
    */
   async sendMessage(conversationId, content) {
     const response = await fetch(
@@ -61,16 +61,16 @@ export const api = {
       }
     );
     if (!response.ok) {
-      throw new Error('Failed to send message');
+      throw new Error('Falha ao enviar mensagem');
     }
     return response.json();
   },
 
   /**
-   * Send a message and receive streaming updates.
-   * @param {string} conversationId - The conversation ID
-   * @param {string} content - The message content
-   * @param {function} onEvent - Callback function for each event: (eventType, data) => void
+   * Envia uma mensagem e recebe atualizacoes por streaming.
+   * @param {string} conversationId - ID da conversa
+   * @param {string} content - conteudo da mensagem
+   * @param {function} onEvent - callback de cada evento: (eventType, data) => void
    * @returns {Promise<void>}
    */
   async sendMessageStream(conversationId, content, onEvent) {
@@ -86,7 +86,7 @@ export const api = {
     );
 
     if (!response.ok) {
-      throw new Error('Failed to send message');
+      throw new Error('Falha ao enviar mensagem');
     }
 
     const reader = response.body.getReader();
@@ -106,7 +106,7 @@ export const api = {
             const event = JSON.parse(data);
             onEvent(event.type, event);
           } catch (e) {
-            console.error('Failed to parse SSE event:', e);
+            console.error('Falha ao fazer parse de evento SSE:', e);
           }
         }
       }

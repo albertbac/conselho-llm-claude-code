@@ -10,12 +10,12 @@ function App() {
   const [currentConversation, setCurrentConversation] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Load conversations on mount
+  // Carrega conversas ao montar a tela.
   useEffect(() => {
     loadConversations();
   }, []);
 
-  // Load conversation details when selected
+  // Carrega detalhes quando uma conversa e selecionada.
   useEffect(() => {
     if (currentConversationId) {
       loadConversation(currentConversationId);
@@ -27,7 +27,7 @@ function App() {
       const convs = await api.listConversations();
       setConversations(convs);
     } catch (error) {
-      console.error('Failed to load conversations:', error);
+      console.error('Falha ao carregar conversas:', error);
     }
   };
 
@@ -36,7 +36,7 @@ function App() {
       const conv = await api.getConversation(id);
       setCurrentConversation(conv);
     } catch (error) {
-      console.error('Failed to load conversation:', error);
+      console.error('Falha ao carregar conversa:', error);
     }
   };
 
@@ -49,7 +49,7 @@ function App() {
       ]);
       setCurrentConversationId(newConv.id);
     } catch (error) {
-      console.error('Failed to create conversation:', error);
+      console.error('Falha ao criar conversa:', error);
     }
   };
 
@@ -62,14 +62,14 @@ function App() {
 
     setIsLoading(true);
     try {
-      // Optimistically add user message to UI
+      // Adiciona a mensagem do usuario de forma otimista na UI.
       const userMessage = { role: 'user', content };
       setCurrentConversation((prev) => ({
         ...prev,
         messages: [...prev.messages, userMessage],
       }));
 
-      // Create a partial assistant message that will be updated progressively
+      // Cria uma mensagem parcial do assistente que sera atualizada por streaming.
       const assistantMessage = {
         role: 'assistant',
         stage1: null,
@@ -83,13 +83,13 @@ function App() {
         },
       };
 
-      // Add the partial assistant message
+      // Adiciona a mensagem parcial do assistente.
       setCurrentConversation((prev) => ({
         ...prev,
         messages: [...prev.messages, assistantMessage],
       }));
 
-      // Send message with streaming
+      // Envia a mensagem com streaming.
       await api.sendMessageStream(currentConversationId, content, (eventType, event) => {
         switch (eventType) {
           case 'stage1_start':
@@ -151,28 +151,28 @@ function App() {
             break;
 
           case 'title_complete':
-            // Reload conversations to get updated title
+            // Recarrega conversas para obter o titulo atualizado.
             loadConversations();
             break;
 
           case 'complete':
-            // Stream complete, reload conversations list
+            // Streaming concluido; recarrega a lista de conversas.
             loadConversations();
             setIsLoading(false);
             break;
 
           case 'error':
-            console.error('Stream error:', event.message);
+            console.error('Erro no stream:', event.message);
             setIsLoading(false);
             break;
 
           default:
-            console.log('Unknown event type:', eventType);
+            console.log('Tipo de evento desconhecido:', eventType);
         }
       });
     } catch (error) {
-      console.error('Failed to send message:', error);
-      // Remove optimistic messages on error
+      console.error('Falha ao enviar mensagem:', error);
+      // Remove mensagens otimistas em caso de erro.
       setCurrentConversation((prev) => ({
         ...prev,
         messages: prev.messages.slice(0, -2),

@@ -1,1 +1,1 @@
-"""LLM Council backend package."""
+"""Pacote backend do Conselho LLM."""

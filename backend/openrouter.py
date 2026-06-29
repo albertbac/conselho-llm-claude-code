@@ -1,4 +1,4 @@
-"""OpenRouter API client for making LLM requests."""
+"""Cliente da OpenRouter API para chamadas aos LLMs."""
 
 import httpx
 from typing import List, Dict, Any, Optional
@@ -11,15 +11,15 @@ async def query_model(
     timeout: float = 120.0
 ) -> Optional[Dict[str, Any]]:
     """
-    Query a single model via OpenRouter API.
+    Consulta um unico modelo via OpenRouter API.
 
     Args:
-        model: OpenRouter model identifier (e.g., "openai/gpt-4o")
-        messages: List of message dicts with 'role' and 'content'
-        timeout: Request timeout in seconds
+        model: identificador do modelo no OpenRouter, por exemplo "openai/gpt-4o".
+        messages: lista de mensagens com 'role' e 'content'.
+        timeout: timeout da requisicao em segundos.
 
     Returns:
-        Response dict with 'content' and optional 'reasoning_details', or None if failed
+        Dicionario com 'content' e, opcionalmente, 'reasoning_details'; retorna None se falhar.
     """
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
@@ -49,7 +49,7 @@ async def query_model(
             }
 
     except Exception as e:
-        print(f"Error querying model {model}: {e}")
+        print(f"Erro ao consultar o modelo {model}: {e}")
         return None
 
 
@@ -58,22 +58,22 @@ async def query_models_parallel(
     messages: List[Dict[str, str]]
 ) -> Dict[str, Optional[Dict[str, Any]]]:
     """
-    Query multiple models in parallel.
+    Consulta multiplos modelos em paralelo.
 
     Args:
-        models: List of OpenRouter model identifiers
-        messages: List of message dicts to send to each model
+        models: lista de identificadores de modelos no OpenRouter.
+        messages: lista de mensagens enviada para cada modelo.
 
     Returns:
-        Dict mapping model identifier to response dict (or None if failed)
+        Dicionario que mapeia identificador do modelo para resposta ou None.
     """
     import asyncio
 
-    # Create tasks for all models
+    # Cria uma task para cada modelo.
     tasks = [query_model(model, messages) for model in models]
 
-    # Wait for all to complete
+    # Aguarda todas terminarem.
     responses = await asyncio.gather(*tasks)
 
-    # Map models to their responses
+    # Mapeia modelos para suas respostas.
     return {model: response for model, response in zip(models, responses)}
