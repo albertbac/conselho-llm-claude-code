@@ -2,9 +2,9 @@
 
 ![Conselho LLM](header.jpg)
 
-Esta é uma tradução para português-BR do repositório original [karpathy/llm-council](https://github.com/karpathy/llm-council), preservando a arquitetura, o fluxo e os termos técnicos de operação. O projeto original foi criado por Andrej Karpathy; esta versão mantém a referência ao upstream e adapta a leitura para usuários em português-BR que usam Claude Code.
+Conselho LLM - Claude Code é um app local para colocar vários modelos de linguagem trabalhando sobre a mesma pergunta. Ele coleta respostas independentes, organiza uma revisão cruzada entre os modelos e gera uma resposta final sintetizada por um modelo presidente.
 
-A ideia do projeto é simples: em vez de enviar uma pergunta para um único provedor de LLM, você agrupa vários modelos em um “Conselho LLM”. Este app web local se parece com uma conversa comum, mas usa o OpenRouter para enviar sua pergunta a múltiplos LLMs, pede que eles revisem e classifiquem as respostas uns dos outros e, por fim, pede a um modelo presidente que produza a resposta final.
+A utilidade prática é comparar qualidade, reduzir dependência de um único modelo e enxergar como respostas diferentes se sustentam quando avaliadas por outros LLMs. A interface se parece com uma conversa comum, mas o fluxo interno usa o OpenRouter para coordenar o conselho, registrar as etapas e apresentar a conclusão final.
 
 Quando você envia uma pergunta, o fluxo executa três etapas:
 
@@ -95,7 +95,8 @@ Depois abra [http://localhost:5173](http://localhost:5173) no navegador.
 - **Storage:** arquivos JSON em `data/conversations/`
 - **Package management:** uv para Python e npm para JavaScript
 
-## Origem
+## Referência e Origem
 
 - Upstream: [karpathy/llm-council](https://github.com/karpathy/llm-council)
-- Esta versão: tradução PT-BR para uso com Claude Code, sem alterar a proposta central do projeto original.
+- Projeto original criado por Andrej Karpathy.
+- Esta versão preserva a proposta central do projeto original, traduz o uso para português-BR e mantém o fluxo compatível com Claude Code.
