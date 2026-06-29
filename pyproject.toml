@@ -1,7 +1,7 @@
 [project]
 name = "conselho-llm-claude-code"
 version = "0.1.0"
-description = "Conselho local de LLMs para comparar respostas, revisar por pares e gerar uma sintese final no Claude Code"
+description = "Conselho local de LLMs para comparar respostas, organizar revisão por pares e gerar uma síntese final no Claude Code"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
