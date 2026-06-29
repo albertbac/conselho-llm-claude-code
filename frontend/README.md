@@ -1,6 +1,6 @@
 # Frontend do Conselho LLM - Claude Code
 
-Frontend React + Vite do app Conselho LLM. Esta pasta foi mantida próxima ao template original do Vite, com tradução da interface para português-BR.
+Frontend React + Vite do app Conselho LLM, com interface em português-BR e comunicação direta com a API local do projeto.
 
 ## Executar
 
